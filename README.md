@@ -48,3 +48,23 @@ The client now creates its own loading screen and main menu from
 atmospheric loading transition, Enter the Forest, Settings (master volume),
 and a How to Survive controls page. The first-person camera and gameplay HUD
 activate after the player enters the game.
+
+
+## Current gameplay loop
+- One to twelve players can enter an expedition.
+- Each round starts with an intermission and a seven-minute timer.
+- Three randomized research clues become searchable each round.
+- The Forest Stalker patrols and pursues living players during the round.
+- Once all clues are collected, the extraction gate at the end of the main trail unlocks.
+- Surviving teammates must regroup at the gate to escape together.
+- The round ends in victory on extraction, or defeat if the team is eliminated or time expires.
+- Players do not automatically respawn mid-expedition; they return for the next round.
+
+## Additional client UI
+`PauseAndStatus.client.lua` adds the ESC pause menu, master-volume toggle,
+round announcements, and victory/defeat status screens.
+
+## Studio test checklist
+This project is script-generated and still needs a Roblox Studio playtest. Test
+with one player first, then use Studio's local server test with multiple clients
+to verify regroup extraction, creature pathfinding, respawns, and mobile UI.
