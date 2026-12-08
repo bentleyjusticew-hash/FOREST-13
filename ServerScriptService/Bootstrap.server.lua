@@ -25,7 +25,7 @@ ensureRemote("MenuAction", "RemoteEvent")
 local signals = ServerStorage:FindFirstChild("ForestSignals") or Instance.new("Folder")
 signals.Name = "ForestSignals"
 signals.Parent = ServerStorage
-for _, name in ipairs({"RoundStarted", "RoundEnded", "ObjectivesComplete"}) do
+for _, name in ipairs({"RoundStarted", "RoundEnded", "ObjectivesComplete", "ExtractionComplete"}) do
     if not signals:FindFirstChild(name) then
         local event = Instance.new("BindableEvent")
         event.Name = name
