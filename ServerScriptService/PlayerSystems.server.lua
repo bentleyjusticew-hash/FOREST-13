@@ -54,7 +54,7 @@ end)
 FlashlightRequest.OnServerEvent:Connect(function(player, wantsOn)
     local data = state[player]
     if not data or typeof(wantsOn) ~= "boolean" then return end
-    data.flashlightOn = wantsOn and data.battery > 0
+    data.flashlightOn = wantsOn and data.battery > 0 and player:GetAttribute("IsHidden") ~= true
     sendHud(player)
 end)
 
@@ -68,6 +68,7 @@ RunService.Heartbeat:Connect(function(dt)
             data.stamina = math.min(Config.MaxStamina, data.stamina + Config.StaminaRegenPerSecond * dt)
         end
 
+        if player:GetAttribute("IsHidden") == true then data.flashlightOn = false end
         if data.flashlightOn then
             data.battery = math.max(0, data.battery - Config.FlashlightDrainPerSecond * dt)
             if data.battery <= 0 then data.flashlightOn = false end
