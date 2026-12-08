@@ -67,7 +67,7 @@ local lastAttack, lastPath = 0, 0
 local function nearestTarget()
     local best, bestDistance
     for _, player in ipairs(Players:GetPlayers()) do
-        if player:GetAttribute("Eliminated") ~= true then
+        if player:GetAttribute("Eliminated") ~= true and player:GetAttribute("IsHidden") ~= true then
             local character = player.Character
             local targetRoot = character and character:FindFirstChild("HumanoidRootPart")
             local targetHumanoid = character and character:FindFirstChildOfClass("Humanoid")
