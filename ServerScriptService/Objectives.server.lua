@@ -4,9 +4,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("GameConfig"))
 local ObjectiveUpdate = ReplicatedStorage:WaitForChild("ForestRemotes"):WaitForChild("ObjectiveUpdate")
 
-local pointsFolder = Workspace:FindFirstChild("ObjectivePoints")
+local pointsFolder = Workspace:WaitForChild("ObjectivePoints", 45)
 if not pointsFolder then
-    warn("[FOREST-13] Create Workspace/ObjectivePoints and add anchored parts named ObjectivePoint.")
+    warn("[FOREST-13] WorldBuilder did not create Workspace/ObjectivePoints.")
     return
 end
 
