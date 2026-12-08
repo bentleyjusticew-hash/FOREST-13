@@ -1,11 +1,9 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 
-local remotes = ReplicatedStorage:FindFirstChild("ForestRemotes")
-if not remotes then
-    remotes = Instance.new("Folder")
-    remotes.Name = "ForestRemotes"
-    remotes.Parent = ReplicatedStorage
-end
+local remotes = ReplicatedStorage:FindFirstChild("ForestRemotes") or Instance.new("Folder")
+remotes.Name = "ForestRemotes"
+remotes.Parent = ReplicatedStorage
 
 local function ensureRemote(name, className)
     local remote = remotes:FindFirstChild(name)
@@ -22,5 +20,17 @@ ensureRemote("FlashlightRequest", "RemoteEvent")
 ensureRemote("ObjectiveUpdate", "RemoteEvent")
 ensureRemote("RoundUpdate", "RemoteEvent")
 ensureRemote("HudUpdate", "RemoteEvent")
+ensureRemote("MenuAction", "RemoteEvent")
 
-print("[FOREST-13] Remotes ready.")
+local signals = ServerStorage:FindFirstChild("ForestSignals") or Instance.new("Folder")
+signals.Name = "ForestSignals"
+signals.Parent = ServerStorage
+for _, name in ipairs({"RoundStarted", "RoundEnded", "ObjectivesComplete"}) do
+    if not signals:FindFirstChild(name) then
+        local event = Instance.new("BindableEvent")
+        event.Name = name
+        event.Parent = signals
+    end
+end
+
+print("[FOREST-13] Remotes and round signals ready.")
