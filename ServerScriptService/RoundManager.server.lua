@@ -44,12 +44,11 @@ end)
 local function preparePlayer(player)
     alive[player] = true
     player:SetAttribute("Eliminated", false)
-    player:LoadCharacter()
     player.CharacterAdded:Connect(function(character)
         local humanoid = character:WaitForChild("Humanoid", 10)
         if humanoid then
             humanoid.Died:Connect(function()
-                if active then
+                if active and alive[player] then
                     alive[player] = false
                     player:SetAttribute("Eliminated", true)
                     if aliveCount() <= 0 then
@@ -59,6 +58,7 @@ local function preparePlayer(player)
             end)
         end
     end)
+    player:LoadCharacter()
 end
 
 Players.PlayerRemoving:Connect(function(player)
