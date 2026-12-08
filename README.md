@@ -54,14 +54,17 @@ activate after the player enters the game.
 - One to twelve players can enter an expedition.
 - Each round starts with an intermission and a seven-minute timer.
 - Three randomized research clues become searchable each round.
-- The Forest Stalker patrols and pursues living players during the round.\n- Three usable hiding lockers let players conceal themselves; the stalker ignores hidden players.
+- The Forest Stalker patrols and pursues living players during the round.
+- Three usable hiding lockers let players conceal themselves; the stalker ignores hidden players.
 - Once all clues are collected, the extraction gate at the end of the main trail unlocks.
 - Surviving teammates must regroup at the gate to escape together.
 - The round ends in victory on extraction, or defeat if the team is eliminated or time expires.
 - Players do not automatically respawn mid-expedition; they return for the next round.
 
 ## Additional client UI
-`Hiding.server.lua` creates the lockers and manages occupancy, concealment, and exit.\n\n`PauseAndStatus.client.lua` adds the ESC pause menu, master-volume toggle,
+`Hiding.server.lua` creates the lockers and manages occupancy, concealment, and exit.
+
+`PauseAndStatus.client.lua` adds the ESC pause menu, master-volume toggle,
 round announcements, and victory/defeat status screens.
 
 ## Studio test checklist
