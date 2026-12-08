@@ -48,7 +48,7 @@ end
 SprintRequest.OnServerEvent:Connect(function(player, wantsSprint)
     local data = state[player]
     if not data or typeof(wantsSprint) ~= "boolean" then return end
-    data.sprinting = wantsSprint and data.stamina > 1
+    data.sprinting = wantsSprint and data.stamina > 1 and player:GetAttribute("IsHidden") ~= true
 end)
 
 FlashlightRequest.OnServerEvent:Connect(function(player, wantsOn)
@@ -76,7 +76,7 @@ RunService.Heartbeat:Connect(function(dt)
         local character = player.Character
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")
         if humanoid then
-            humanoid.WalkSpeed = (data.sprinting and data.stamina > 0) and Config.SprintSpeed or Config.WalkSpeed
+            humanoid.WalkSpeed = player:GetAttribute("IsHidden") and 0 or ((data.sprinting and data.stamina > 0) and Config.SprintSpeed or Config.WalkSpeed)
         end
     end
 
