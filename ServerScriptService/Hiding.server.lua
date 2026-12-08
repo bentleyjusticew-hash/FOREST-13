@@ -34,6 +34,9 @@ local function setCharacterHidden(player, character, hidden)
             elseif item:IsA("Decal") or item:IsA("Texture") then
                 record.parts[item] = {Transparency = item.Transparency}
                 item.Transparency = 1
+            elseif item:IsA("Light") then
+                record.parts[item] = {Enabled = item.Enabled}
+                item.Enabled = false
             end
         end
         saved[player] = record
