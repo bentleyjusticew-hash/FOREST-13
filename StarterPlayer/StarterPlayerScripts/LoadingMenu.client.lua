@@ -246,8 +246,6 @@ task.spawn(function()
     setProgress(0.12, "CONNECTING TO THE SERVER...")
     if not game:IsLoaded() then game.Loaded:Wait() end
     setProgress(0.34, "LOADING THE FOREST...")
-    local character = player.Character or player.CharacterAdded:Wait()
-    character:WaitForChild("Humanoid", 15)
     setProgress(0.58, "PREPARING YOUR EQUIPMENT...")
     local assets = {}
     for _, item in ipairs(ReplicatedStorage:GetDescendants()) do
