@@ -1,4 +1,7 @@
 local Workspace = game:GetService("Workspace")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RoundUpdate = ReplicatedStorage:WaitForChild("ForestRemotes"):WaitForChild("RoundUpdate")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
@@ -49,6 +52,23 @@ prompt.Triggered:Connect(function(player)
     local character = player.Character
     local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     if not humanoid or humanoid.Health <= 0 then return end
+    local missingTeammates = {}
+    for _, teammate in ipairs(Players:GetPlayers()) do
+        if teammate:GetAttribute("Eliminated") ~= true then
+            local teammateCharacter = teammate.Character
+            local teammateRoot = teammateCharacter and teammateCharacter:FindFirstChild("HumanoidRootPart")
+            local teammateHumanoid = teammateCharacter and teammateCharacter:FindFirstChildOfClass("Humanoid")
+            if teammateHumanoid and teammateHumanoid.Health > 0 then
+                if not teammateRoot or (teammateRoot.Position - point.Position).Magnitude > 18 then
+                    table.insert(missingTeammates, teammate.Name)
+                end
+            end
+        end
+    end
+    if #missingTeammates > 0 then
+        RoundUpdate:FireAllClients("REGROUP — EVERY SURVIVING PLAYER MUST REACH THE GATE.")
+        return
+    end
     unlocked = false
     prompt.Enabled = false
     extractionComplete:Fire(player)
