@@ -10,7 +10,12 @@ local RoundUpdate = remotes:WaitForChild("RoundUpdate")
 local gui = Instance.new("ScreenGui")
 gui.Name = "Forest13HUD"
 gui.ResetOnSpawn = false
+gui.Enabled = not player:GetAttribute("InMenu")
 gui.Parent = player:WaitForChild("PlayerGui")
+
+player:GetAttributeChangedSignal("InMenu"):Connect(function()
+    gui.Enabled = not player:GetAttribute("InMenu")
+end)
 
 local function makeLabel(name, position, size)
     local label = Instance.new("TextLabel")
