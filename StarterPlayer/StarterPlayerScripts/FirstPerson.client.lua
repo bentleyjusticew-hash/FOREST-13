@@ -3,7 +3,7 @@ local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
-player.CameraMode = Enum.CameraMode.LockFirstPerson
+player.CameraMode = Enum.CameraMode.Classic
 
 local remotes = ReplicatedStorage:WaitForChild("ForestRemotes")
 local SprintRequest = remotes:WaitForChild("SprintRequest")
@@ -14,6 +14,12 @@ local sprinting = false
 local flashlightOn = false
 local battery = 100
 local light
+
+local function applyCameraMode()
+    player.CameraMode = player:GetAttribute("InMenu") and Enum.CameraMode.Classic or Enum.CameraMode.LockFirstPerson
+end
+player:GetAttributeChangedSignal("InMenu"):Connect(applyCameraMode)
+applyCameraMode()
 
 local function attachFlashlight(character)
     local head = character:WaitForChild("Head", 10)
@@ -38,7 +44,7 @@ local function setFlashlight(value)
 end
 
 UserInputService.InputBegan:Connect(function(input, processed)
-    if processed then return end
+    if processed or player:GetAttribute("InMenu") then return end
     if input.KeyCode == Enum.KeyCode.LeftShift then
         sprinting = true
         SprintRequest:FireServer(true)
