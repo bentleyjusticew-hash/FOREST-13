@@ -38,7 +38,13 @@ local function finishRound(outcome, message)
 end
 
 ObjectivesComplete.Event:Connect(function()
-    if active then finishRound("Victory", "OBJECTIVES COMPLETE — FIND THE EXIT!") end
+    if active then announce("ALL CLUES FOUND — REACH THE EXTRACTION GATE.") end
+end)
+
+ExtractionComplete.Event:Connect(function(player)
+    if active and player and alive[player] then
+        finishRound("Victory", "EXPEDITION COMPLETE — YOU ESCAPED THE FOREST.")
+    end
 end)
 
 local function preparePlayer(player)
