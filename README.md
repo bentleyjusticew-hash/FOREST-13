@@ -18,15 +18,16 @@ Download this repository as a ZIP. The folders are named after Roblox services s
 
 If your importer expects script files only, keep the folder structure and import the `.lua` files.
 
-## Required Studio setup
+## Map generation
 
-1. Create a new Baseplate experience.
-2. Import the folders above into the matching services.
-3. In Workspace, create a folder named `ForestMap`.
-4. Add a large forest map with trees, rocks, paths and buildings.
-5. Add a Part named `CreatureSpawn` somewhere in the forest. Set Anchored = true, Transparency = 1, CanCollide = false.
-6. Add at least three Parts named `ObjectivePoint` inside a folder named `ObjectivePoints` in Workspace. Set them Anchored = true, Transparency = 1, CanCollide = false.
-7. Press Play with multiple clients to test.
+The `ServerScriptService/WorldBuilder.server.lua` script builds the first full map automatically when the server starts:
+- Dense pine forest with a navigable trail network
+- Ranger camp clearing, ranger station and supply hut
+- Cave entrance and dark tunnel
+- Rocks, logs, fog, night lighting and atmospheric color grading
+- Spawn point, creature spawn and six randomized clue locations
+
+You do not need to hand-build the blockout map. Import the scripts into their matching Roblox services, then press Play. The world builder creates the map and gameplay markers in Workspace.
 
 The creature is created by the server script as a simple placeholder model. Replace its appearance with your own creature model later; keep the server-side chase logic.
 
