@@ -40,3 +40,11 @@ The creature is created by the server script as a simple placeholder model. Repl
 ## Important
 
 This is a playable systems foundation, not a finished art/map package. Build the forest environment in Studio and add your own original sounds, animations and creature model. Keep gameplay-critical checks on the server.
+
+
+## Front-end UI
+The client now creates its own loading screen and main menu from
+`StarterPlayer/StarterPlayerScripts/LoadingMenu.client.lua`. It includes an
+atmospheric loading transition, Enter the Forest, Settings (master volume),
+and a How to Survive controls page. The first-person camera and gameplay HUD
+activate after the player enters the game.
