@@ -62,6 +62,25 @@ roundUpdate.OnClientEvent:Connect(function(message)
     if typeof(message) ~= "string" then return end
     notice.Text = message
     notice.Visible = true
+    if string.find(message, "EXPEDITION COMPLETE", 1, true) then
+        eliminated = true
+        paused = false
+        overlay.Visible = true
+        heading.Text = "YOU ESCAPED"
+        hint.Text = "The expedition was successful."
+        resume.Text = "WAIT FOR THE NEXT ROUND"
+        resume.Active = false
+        volume.Visible = false
+    elseif string.find(message, "EXPEDITION FAILED", 1, true) or string.find(message, "FOREST WINS", 1, true) or string.find(message, "EVERYONE IS DOWN", 1, true) then
+        eliminated = true
+        paused = false
+        overlay.Visible = true
+        heading.Text = "EXPEDITION FAILED"
+        hint.Text = "The forest remains unexplored."
+        resume.Text = "WAIT FOR THE NEXT ROUND"
+        resume.Active = false
+        volume.Visible = false
+    end
     task.delay(4, function()
         if notice.Parent and notice.Text == message then notice.Visible = false end
     end)
