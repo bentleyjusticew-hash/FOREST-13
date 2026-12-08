@@ -212,7 +212,7 @@ print("[FOREST-13] Forest map generated: camp, ranger station, supply hut, cave,
 local extraction = Workspace:FindFirstChild("ExtractionPoint") or Instance.new("Part")
 extraction.Name = "ExtractionPoint"
 extraction.Size = Vector3.new(12, 5, 2)
-extraction.Position = Vector3.new(0, 3, -225)
+extraction.Position = Vector3.new(0, 3, -180)
 extraction.Anchored = true
 extraction.Transparency = 1
 extraction.CanCollide = false
