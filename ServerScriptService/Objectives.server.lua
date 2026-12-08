@@ -1,64 +1,77 @@
 local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("GameConfig"))
 local ObjectiveUpdate = ReplicatedStorage:WaitForChild("ForestRemotes"):WaitForChild("ObjectiveUpdate")
+local Signals = ServerStorage:WaitForChild("ForestSignals")
+local RoundStarted = Signals:WaitForChild("RoundStarted")
+local RoundEnded = Signals:WaitForChild("RoundEnded")
 
 local pointsFolder = Workspace:WaitForChild("ObjectivePoints", 45)
-if not pointsFolder then
-    warn("[FOREST-13] WorldBuilder did not create Workspace/ObjectivePoints.")
-    return
-end
+if not pointsFolder then warn("[FOREST-13] Missing ObjectivePoints") return end
 
 local points = {}
 for _, item in ipairs(pointsFolder:GetChildren()) do
-    if item:IsA("BasePart") then
-        table.insert(points, item)
-    end
+    if item:IsA("BasePart") then table.insert(points, item) end
 end
-
-if #points == 0 then
-    warn("[FOREST-13] No objective points found.")
-    return
-end
+if #points < Config.ObjectivesToWin then warn("[FOREST-13] Not enough clue points") return end
 
 local completed = 0
-local active = {}
-local function activateNext()
-    if completed >= Config.ObjectivesToWin then
-        ObjectiveUpdate:FireAllClients("complete", completed, Config.ObjectivesToWin)
-        return
-    end
-    local activeCount = 0
-    for _ in pairs(active) do activeCount += 1 end
-    if completed + activeCount >= Config.ObjectivesToWin then return end
+local activePoints = {}
+local prompts = {}
 
-    local available = {}
+local function clearRound()
+    completed = 0
+    table.clear(activePoints)
     for _, point in ipairs(points) do
-        if not active[point] then table.insert(available, point) end
+        point:SetAttribute("Completed", false)
+        local prompt = prompts[point]
+        if prompt then
+            prompt.Enabled = false
+            prompt:Destroy()
+            prompts[point] = nil
+        end
     end
-    if #available == 0 then return end
+    ObjectiveUpdate:FireAllClients("progress", 0, Config.ObjectivesToWin)
+end
 
-    local point = available[math.random(1, #available)]
-    active[point] = true
-    local prompt = point:FindFirstChildOfClass("ProximityPrompt") or Instance.new("ProximityPrompt")
-    prompt.ActionText = "Search"
-    prompt.ObjectText = "Forest clue"
-    prompt.HoldDuration = 2
+local function activateClue(point)
+    activePoints[point] = true
+    local prompt = Instance.new("ProximityPrompt")
+    prompt.ActionText = "Collect"
+    prompt.ObjectText = "Research evidence"
+    prompt.HoldDuration = 2.5
     prompt.MaxActivationDistance = 10
+    prompt.RequiresLineOfSight = false
     prompt.Parent = point
+    prompts[point] = prompt
 
-    prompt.Triggered:Connect(function()
-        if not active[point] then return end
-        active[point] = nil
+    prompt.Triggered:Connect(function(player)
+        if not Workspace:GetAttribute("RoundActive") or not activePoints[point] then return end
+        activePoints[point] = nil
         point:SetAttribute("Completed", true)
-        completed += 1
         prompt.Enabled = false
+        completed += 1
         ObjectiveUpdate:FireAllClients("progress", completed, Config.ObjectivesToWin)
-        activateNext()
+        if completed >= Config.ObjectivesToWin then
+            ObjectiveUpdate:FireAllClients("complete", completed, Config.ObjectivesToWin)
+            Signals.ObjectivesComplete:Fire()
+            return
+        end
     end)
 end
 
-for _ = 1, math.min(Config.ObjectivesToWin, #points) do
-    activateNext()
+local function beginRound()
+    clearRound()
+    local shuffled = table.clone(points)
+    for i = #shuffled, 2, -1 do
+        local j = math.random(1, i)
+        shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
+    end
+    for i = 1, Config.ObjectivesToWin do activateClue(shuffled[i]) end
 end
+
+RoundStarted.Event:Connect(beginRound)
+RoundEnded.Event:Connect(clearRound)
+clearRound()
