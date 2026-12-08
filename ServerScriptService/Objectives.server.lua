@@ -29,6 +29,10 @@ local function activateNext()
         ObjectiveUpdate:FireAllClients("complete", completed, Config.ObjectivesToWin)
         return
     end
+    local activeCount = 0
+    for _ in pairs(active) do activeCount += 1 end
+    if completed + activeCount >= Config.ObjectivesToWin then return end
+
     local available = {}
     for _, point in ipairs(points) do
         if not active[point] then table.insert(available, point) end
