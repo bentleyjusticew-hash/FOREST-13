@@ -206,3 +206,14 @@ start.Duration = 0
 start.Parent = Workspace
 
 print("[FOREST-13] Forest map generated: camp, ranger station, supply hut, cave, trails, forest and objectives.")
+
+
+-- Final extraction gate: opens only after the research clues are collected.
+local extraction = Workspace:FindFirstChild("ExtractionPoint") or Instance.new("Part")
+extraction.Name = "ExtractionPoint"
+extraction.Size = Vector3.new(12, 5, 2)
+extraction.Position = Vector3.new(0, 3, -225)
+extraction.Anchored = true
+extraction.Transparency = 1
+extraction.CanCollide = false
+extraction.Parent = Workspace
